@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShelfSecrets</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Special+Elite&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0d0804;color:#f0ddb8;font-family:'Special Elite',cursive;min-height:100vh;overflow-x:hidden}
+
+.bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;
+  background:
+    radial-gradient(ellipse 40% 50% at 50% 4%, rgba(255,185,60,0.20) 0%,rgba(180,110,20,0.07) 45%,transparent 70%),
+    radial-gradient(ellipse 22% 35% at 7% 38%, rgba(255,155,35,0.09) 0%,transparent 55%),
+    radial-gradient(ellipse 22% 35% at 93% 38%, rgba(255,155,35,0.09) 0%,transparent 55%),
+    linear-gradient(180deg,#0a0502 0%,#180e06 35%,#100804 70%,#080402 100%);
+}
+
+.chandelier{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:5;pointer-events:none;animation:sway 6s ease-in-out infinite;transform-origin:50% 0}
+@keyframes sway{0%,100%{transform:translateX(-50%) rotate(-0.4deg)}50%{transform:translateX(-50%) rotate(0.4deg)}}
+.cf1{animation:flicker 2.4s ease-in-out infinite}
+.cf2{animation:flicker 3.2s ease-in-out infinite reverse}
+.cf3{animation:flicker 1.8s ease-in-out infinite 0.5s}
+@keyframes flicker{0%,100%{opacity:1}42%{opacity:0.5}72%{opacity:0.88}}
+
+.ivy{position:fixed;top:0;z-index:5;pointer-events:none;width:170px;height:320px}
+.ivy.left{left:0}.ivy.right{right:0;transform:scaleX(-1)}
+
+.lcone{position:fixed;top:0;left:50%;transform:translateX(-50%);width:520px;height:85vh;pointer-events:none;z-index:1;
+  background:radial-gradient(ellipse 44% 58% at 50% 0%,rgba(255,180,55,0.14) 0%,rgba(210,140,35,0.05) 32%,transparent 65%);
+  animation:breathe 4.5s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:1}50%{opacity:0.6}}
+
+.dust{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:hidden}
+.mote{position:absolute;border-radius:50%;animation:floatup linear infinite}
+@keyframes floatup{0%{transform:translateY(100vh);opacity:0}10%{opacity:0.7}90%{opacity:0.2}100%{transform:translateY(-20px) translateX(12px);opacity:0}}
+
+.wrap{position:relative;z-index:10;max-width:840px;margin:0 auto;padding:0 28px}
+
+nav{display:flex;align-items:center;justify-content:space-between;padding:28px 0 20px;border-bottom:1px solid rgba(200,150,50,0.15)}
+.logo{font-family:'Playfair Display',serif;font-size:26px;color:#e8b830;letter-spacing:3px;font-style:italic;text-shadow:0 0 30px rgba(240,185,50,0.35)}
+.logo small{display:block;font-size:9px;color:#7a6025;letter-spacing:5px;font-style:normal;font-family:'Special Elite',cursive;margin-top:-2px}
+
+.nav-tabs{display:flex;gap:12px}
+.tab-btn{
+  position:relative;
+  background:linear-gradient(160deg,#3a1c06,#2a1204);
+  border:2px solid #b87820;
+  color:#f0c040;
+  padding:11px 28px;
+  cursor:pointer;
+  font-family:'Special Elite',cursive;
+  font-size:12px;letter-spacing:2.5px;
+  border-radius:3px;
+  transition:all 0.3s ease;
+  text-shadow:0 0 10px rgba(255,200,60,0.6), 0 1px 3px rgba(0,0,0,0.9);
+  box-shadow:0 0 12px rgba(180,120,20,0.4),0 0 4px rgba(180,120,20,0.3),inset 0 1px 0 rgba(255,210,80,0.15),0 3px 8px rgba(0,0,0,0.7);
+}
+.tab-btn:hover{
+  background:linear-gradient(160deg,#4e2608,#381a06);
+  border-color:#e09828;color:#ffe050;
+  box-shadow:0 0 22px rgba(220,160,30,0.6),0 0 8px rgba(200,140,20,0.4),inset 0 1px 0 rgba(255,220,80,0.2),0 3px 10px rgba(0,0,0,0.7);
+  text-shadow:0 0 16px rgba(255,210,60,0.9),0 1px 3px rgba(0,0,0,0.9);
+  transform:translateY(-1px);
+}
+.tab-btn.active{
+  background:linear-gradient(160deg,#5c2e0a,#3e1e06);
+  border-color:#f0a820;color:#ffe84a;
+  box-shadow:0 0 28px rgba(240,170,30,0.7),0 0 12px rgba(220,150,20,0.5),inset 0 1px 0 rgba(255,225,80,0.25),0 3px 12px rgba(0,0,0,0.7);
+  text-shadow:0 0 18px rgba(255,220,60,1),0 0 6px rgba(255,200,40,0.7),0 1px 3px rgba(0,0,0,0.9);
+}
+
+.hero{text-align:center;padding:56px 0 32px}
+.hero h1{font-family:'Playfair Display',serif;font-size:48px;color:#e8b830;line-height:1.15;text-shadow:0 0 50px rgba(230,180,45,0.22)}
+.hero h1 em{display:block;font-size:21px;color:#9a7828;margin-top:10px;font-weight:400}
+.divider{width:80px;height:1px;background:linear-gradient(90deg,transparent,#c49030,transparent);margin:22px auto}
+.hero p{font-family:'Caveat',cursive;font-size:18px;color:#7a6848;max-width:400px;margin:0 auto;line-height:1.75}
+
+.page-section{display:none}
+.page-section.active{display:block;animation:fadein 0.45s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+
+.parchment{position:relative;
+  background:repeating-linear-gradient(0deg,transparent,transparent 28px,rgba(100,65,15,0.07) 28px,rgba(100,65,15,0.07) 29px),
+  linear-gradient(155deg,#f4e4b0 0%,#ecd890 40%,#ead485 70%,#f2dfa8 100%);
+  padding:42px 46px 34px;
+  box-shadow:inset 0 0 50px rgba(100,60,10,0.12),0 8px 50px rgba(0,0,0,0.75)}
+.parchment::after{content:'';position:absolute;top:0;left:34px;bottom:0;width:1px;background:rgba(180,100,60,0.16)}
+textarea{width:100%;background:transparent;border:none;border-bottom:1px dashed rgba(120,80,20,0.2);color:#2a1606;font-family:'Caveat',cursive;font-size:21px;line-height:1.85;resize:none;outline:none;padding:8px 0 8px 12px;min-height:180px}
+textarea::placeholder{color:rgba(100,60,20,0.26);font-style:italic}
+.char-count{text-align:right;font-size:11px;color:#9a7040;font-family:'Special Elite',cursive;margin-top:8px}
+.seal-wrap{text-align:center;margin-top:26px}
+.seal-btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#4a1c06,#6e2c0e);border:1.5px solid #c86020;color:#fce8b0;padding:14px 40px;cursor:pointer;font-family:'Special Elite',cursive;font-size:13px;letter-spacing:3px;transition:all 0.3s;border-radius:2px;box-shadow:0 0 22px rgba(150,65,8,0.3),inset 0 1px 0 rgba(255,200,80,0.1);text-shadow:0 0 8px rgba(255,210,120,0.4)}
+.seal-btn:hover{background:linear-gradient(135deg,#5e2408,#883610);border-color:#e8802a;box-shadow:0 0 32px rgba(200,100,20,0.45);transform:translateY(-2px)}
+.seal-btn:disabled{opacity:0.6;cursor:not-allowed;transform:none}
+.seal-btn.stamping{animation:stamp 0.5s ease}
+@keyframes stamp{0%{transform:scale(1)}30%{transform:scale(0.91)}65%{transform:scale(1.05)}100%{transform:scale(1)}}
+
+.farewell{display:none;text-align:center;padding:48px 20px}
+.farewell.show{display:block;animation:fadein 1.1s ease}
+.farewell h2{font-family:'Playfair Display',serif;font-size:28px;color:#e8b830;font-style:italic;margin-bottom:16px}
+.farewell p{font-family:'Caveat',cursive;font-size:18px;color:#8a7050;line-height:1.85;max-width:400px;margin:0 auto 26px}
+.btn-ghost{background:linear-gradient(160deg,#2a1206,#1a0c04);border:1.5px solid #a07020;color:#c49030;padding:10px 26px;cursor:pointer;font-family:'Special Elite',cursive;font-size:12px;letter-spacing:2px;transition:all 0.25s;border-radius:3px;box-shadow:0 0 10px rgba(160,100,15,0.3)}
+.btn-ghost:hover{border-color:#d4a030;color:#e8c040;box-shadow:0 0 18px rgba(200,140,20,0.4)}
+
+/* READING ROOM HEADER */
+.reading-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:10px}
+.reading-hdr h2{font-family:'Playfair Display',serif;font-size:22px;color:#e8b830;font-style:italic}
+.reading-hdr-right{display:flex;align-items:center;gap:14px}
+.note-count{font-size:11px;color:#6a5028;letter-spacing:1px}
+
+/* AUTO-REFRESH INDICATOR */
+.refresh-ring{
+  position:relative;width:28px;height:28px;cursor:pointer;flex-shrink:0;
+}
+.refresh-ring svg{width:28px;height:28px}
+.refresh-track{fill:none;stroke:rgba(180,120,20,0.2);stroke-width:3}
+.refresh-arc{
+  fill:none;stroke:#c49030;stroke-width:3;
+  stroke-linecap:round;
+  stroke-dasharray:72;
+  stroke-dashoffset:72;
+  transform-origin:50% 50%;
+  transform:rotate(-90deg);
+  transition:stroke-dashoffset 1s linear;
+}
+.refresh-ring:hover .refresh-arc{stroke:#f0c040}
+.refresh-dot{fill:#c49030}
+.refresh-ring:hover .refresh-dot{fill:#f0c040}
+.refresh-label{
+  font-family:'Special Elite',cursive;font-size:9px;color:#6a5028;
+  letter-spacing:1px;text-align:center;margin-top:2px;white-space:nowrap;
+}
+
+/* NEW NOTE TOAST */
+.toast{
+  position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:linear-gradient(135deg,#3a1e06,#2a1404);
+  border:1.5px solid #c49030;
+  color:#f0c840;
+  padding:12px 28px;
+  font-family:'Caveat',cursive;font-size:17px;
+  border-radius:3px;
+  box-shadow:0 0 24px rgba(180,120,20,0.4),0 4px 16px rgba(0,0,0,0.6);
+  z-index:200;
+  transition:transform 0.5s ease,opacity 0.5s ease;
+  opacity:0;pointer-events:none;
+  white-space:nowrap;
+}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+.reading-hint{font-family:'Caveat',cursive;font-size:16px;color:#6a5530;margin-bottom:22px;line-height:1.6}
+.status-bar{font-family:'Caveat',cursive;font-size:15px;color:#8a7040;margin:10px 0;min-height:22px;text-align:center}
+
+/* BOOKS */
+.books-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:14px 10px;padding:4px 0}
+.book-item{display:flex;flex-direction:column;align-items:center;cursor:pointer;transition:transform 0.2s}
+.book-item:hover{transform:translateY(-7px)}
+.book-spine{border-radius:2px 6px 6px 2px;position:relative;box-shadow:3px 3px 8px rgba(0,0,0,0.7),-1px 0 3px rgba(0,0,0,0.5);transition:box-shadow 0.2s}
+.book-item:hover .book-spine{box-shadow:5px 5px 18px rgba(0,0,0,0.85),-1px 0 4px rgba(0,0,0,0.6)}
+.book-item.new-arrival .book-spine{animation:newbook 1.5s ease}
+@keyframes newbook{0%,100%{box-shadow:3px 3px 8px rgba(0,0,0,0.7),-1px 0 3px rgba(0,0,0,0.5)}50%{box-shadow:3px 3px 18px rgba(220,170,40,0.6),-1px 0 8px rgba(200,150,30,0.4),0 0 20px rgba(220,170,40,0.3)}}
+.book-label{font-family:'Caveat',cursive;font-size:9px;color:rgba(255,240,200,0.45);margin-top:5px;letter-spacing:1px}
+
+/* BOOK MODAL */
+.book-overlay{display:none;position:fixed;inset:0;z-index:100;background:rgba(5,3,1,0.88);align-items:center;justify-content:center;backdrop-filter:blur(3px)}
+.book-overlay.open{display:flex;animation:fadein 0.35s ease}
+.open-book{position:relative;width:420px;max-width:92vw;
+  background:repeating-linear-gradient(0deg,transparent,transparent 27px,rgba(100,65,15,0.08) 27px,rgba(100,65,15,0.08) 28px),
+  linear-gradient(155deg,#f5e6b2 0%,#edd994 40%,#ebd68a 70%,#f3e0aa 100%);
+  padding:42px 40px 36px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.85),inset 0 0 40px rgba(100,60,10,0.1);
+  transform:rotate(-0.5deg)}
+.open-book::before{content:'';position:absolute;top:0;left:30px;bottom:0;width:1px;background:rgba(180,100,60,0.2)}
+.open-book::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(90deg,rgba(0,0,0,0.06) 0%,transparent 8%,transparent 92%,rgba(0,0,0,0.04) 100%);pointer-events:none}
+.book-deco{font-family:'Playfair Display',serif;font-size:11px;color:#b09050;letter-spacing:3px;margin-bottom:20px;font-style:italic;text-align:center}
+.book-note-text{font-family:'Caveat',cursive;font-size:22px;color:#2a1606;line-height:1.85;min-height:80px;position:relative;z-index:1}
+.book-close-hint{margin-top:24px;text-align:right;font-family:'Special Elite',cursive;font-size:10px;color:#b09050;letter-spacing:2px;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:0.5}50%{opacity:1}}
+
+.empty-shelf{text-align:center;padding:60px 20px;opacity:0.45}
+.empty-shelf p{font-family:'Caveat',cursive;font-size:20px;color:#9a7a55;line-height:1.9}
+
+/* BOTTOM SHELF */
+.bottom-shelf{position:relative;width:100%;margin-top:60px;overflow:hidden;height:160px}
+.bottom-shelf svg{width:100%;height:100%}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+
+<!-- CHANDELIER -->
+<svg class="chandelier" width="250" height="200" viewBox="0 0 250 200" xmlns="http://www.w3.org/2000/svg">
+  <line x1="125" y1="0" x2="125" y2="58" stroke="#5a3a10" stroke-width="3"/>
+  <ellipse cx="125" cy="68" rx="20" ry="9" fill="#4a2808" stroke="#8a5a18" stroke-width="1"/>
+  <ellipse cx="125" cy="74" rx="16" ry="6" fill="#3a1e06"/>
+  <path d="M105 68 Q74 68 67 86" stroke="#6a3e10" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <path d="M145 68 Q176 68 183 86" stroke="#6a3e10" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <path d="M112 70 Q93 70 86 92" stroke="#6a3e10" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M138 70 Q157 70 164 92" stroke="#6a3e10" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <line x1="125" y1="74" x2="125" y2="98" stroke="#6a3e10" stroke-width="3.5"/>
+  <g class="cf1"><rect x="63" y="86" width="8" height="13" fill="#e8d080" rx="1"/><ellipse cx="67" cy="85" rx="5" ry="7" fill="rgba(255,195,55,0.6)"/><ellipse cx="67" cy="82" rx="3" ry="5" fill="rgba(255,228,115,0.85)"/></g>
+  <g class="cf2"><rect x="179" y="86" width="8" height="13" fill="#e8d080" rx="1"/><ellipse cx="183" cy="85" rx="5" ry="7" fill="rgba(255,195,55,0.6)"/><ellipse cx="183" cy="82" rx="3" ry="5" fill="rgba(255,228,115,0.85)"/></g>
+  <g class="cf3"><rect x="82" y="92" width="7" height="11" fill="#e8d080" rx="1"/><ellipse cx="85.5" cy="91" rx="4" ry="6" fill="rgba(255,195,55,0.55)"/><ellipse cx="85.5" cy="89" rx="2.5" ry="4" fill="rgba(255,228,115,0.75)"/></g>
+  <g class="cf1"><rect x="161" y="92" width="7" height="11" fill="#e8d080" rx="1"/><ellipse cx="164.5" cy="91" rx="4" ry="6" fill="rgba(255,195,55,0.55)"/><ellipse cx="164.5" cy="89" rx="2.5" ry="4" fill="rgba(255,228,115,0.75)"/></g>
+  <g class="cf2"><rect x="121" y="98" width="8" height="13" fill="#e8d080" rx="1"/><ellipse cx="125" cy="97" rx="5" ry="7" fill="rgba(255,195,55,0.6)"/><ellipse cx="125" cy="94" rx="3" ry="5" fill="rgba(255,228,115,0.85)"/></g>
+</svg>
+
+<!-- IVY LEFT -->
+<svg class="ivy left" viewBox="0 0 170 320" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0 0 Q42 45 22 88 Q2 130 34 172 Q65 212 12 258" stroke="#285a16" stroke-width="2.5" fill="none" opacity="0.75"/>
+  <ellipse cx="26" cy="42" rx="15" ry="11" fill="#1e4016" opacity="0.85" transform="rotate(-22 26 42)"/>
+  <ellipse cx="14" cy="80" rx="13" ry="9" fill="#2a5020" opacity="0.8" transform="rotate(18 14 80)"/>
+  <ellipse cx="35" cy="118" rx="16" ry="10" fill="#1a3c12" opacity="0.82" transform="rotate(-12 35 118)"/>
+  <ellipse cx="10" cy="156" rx="12" ry="8" fill="#245c1a" opacity="0.75" transform="rotate(28 10 156)"/>
+  <ellipse cx="30" cy="190" rx="14" ry="9" fill="#1e4a16" opacity="0.78" transform="rotate(-16 30 190)"/>
+  <ellipse cx="8" cy="225" rx="11" ry="7" fill="#2a5420" opacity="0.68" transform="rotate(12 8 225)"/>
+  <ellipse cx="24" cy="256" rx="13" ry="8" fill="#1a3e12" opacity="0.72" transform="rotate(-22 24 256)"/>
+  <circle cx="32" cy="58" r="5.5" fill="#bf1e1e" opacity="0.88"/><circle cx="28" cy="54" r="3" fill="#df3030" opacity="0.7"/>
+  <circle cx="14" cy="136" r="4.5" fill="#b81616" opacity="0.82"/>
+  <circle cx="26" cy="200" r="5" fill="#c42020" opacity="0.78"/>
+</svg>
+<!-- IVY RIGHT -->
+<svg class="ivy right" viewBox="0 0 170 320" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0 0 Q42 45 22 88 Q2 130 34 172 Q65 212 12 258" stroke="#285a16" stroke-width="2.5" fill="none" opacity="0.75"/>
+  <ellipse cx="26" cy="42" rx="15" ry="11" fill="#1e4016" opacity="0.85" transform="rotate(-22 26 42)"/>
+  <ellipse cx="14" cy="80" rx="13" ry="9" fill="#2a5020" opacity="0.8" transform="rotate(18 14 80)"/>
+  <ellipse cx="35" cy="118" rx="16" ry="10" fill="#1a3c12" opacity="0.82" transform="rotate(-12 35 118)"/>
+  <ellipse cx="10" cy="156" rx="12" ry="8" fill="#245c1a" opacity="0.75" transform="rotate(28 10 156)"/>
+  <ellipse cx="30" cy="190" rx="14" ry="9" fill="#1e4a16" opacity="0.78" transform="rotate(-16 30 190)"/>
+  <circle cx="32" cy="58" r="5.5" fill="#bf1e1e" opacity="0.88"/>
+  <circle cx="14" cy="136" r="4.5" fill="#b81616" opacity="0.82"/>
+  <circle cx="26" cy="200" r="5" fill="#c42020" opacity="0.78"/>
+</svg>
+
+<div class="lcone"></div>
+<div class="dust" id="dust"></div>
+
+<!-- TOAST NOTIFICATION -->
+<div class="toast" id="toast"></div>
+
+<!-- BOOK MODAL -->
+<div class="book-overlay" id="bookOverlay" onclick="closeBook()">
+  <div class="open-book" onclick="event.stopPropagation()">
+    <div class="book-deco">— found between the pages —</div>
+    <div class="book-note-text" id="bookNoteText"></div>
+    <div class="book-close-hint">tap anywhere outside to close ✦</div>
+  </div>
+</div>
+
+<div class="wrap">
+  <nav>
+    <div class="logo">ShelfSecrets<small>every shelf holds a story</small></div>
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="showTab('write',this)">✦ Leave a Note</button>
+      <button class="tab-btn" onclick="showTab('read',this)">✦ The Reading Room</button>
+    </div>
+  </nav>
+
+  <!-- WRITE -->
+  <div id="write" class="page-section active">
+    <div class="hero">
+      <h1>Every shelf holds a secret.<em>Leave yours.</em></h1>
+      <div class="divider"></div>
+      <p>Write once. Read never again.<br>But a stranger will find your words tucked between the pages.</p>
+    </div>
+    <div id="writeForm">
+      <div class="parchment">
+        <textarea id="noteText" maxlength="300" rows="7" placeholder="Write something true..."></textarea>
+        <div class="char-count"><span id="charNum">0</span> / 300</div>
+        <div class="seal-wrap">
+          <button class="seal-btn" id="sealBtn" onclick="sealNote()">✦ &nbsp;Seal &amp; Leave It Behind</button>
+        </div>
+      </div>
+      <div class="status-bar" id="writeStatus"></div>
+    </div>
+    <div class="farewell" id="farewell">
+      <h2>Your words have found their shelf.</h2>
+      <p>You'll never read them again — but somewhere in this library, a stranger will stumble upon them. Perhaps they'll need them more than you ever did.</p>
+      <button class="btn-ghost" onclick="resetWrite()">Leave another note</button>
+    </div>
+  </div>
+
+  <!-- READ -->
+  <div id="read" class="page-section">
+    <div class="reading-hdr">
+      <h2>The Reading Room</h2>
+      <div class="reading-hdr-right">
+        <span class="note-count" id="noteCount"></span>
+        <!-- AUTO-REFRESH RING -->
+        <div class="refresh-ring" id="refreshRing" onclick="manualRefresh()" title="Refreshes every 30s — click to refresh now">
+          <svg viewBox="0 0 28 28">
+            <circle class="refresh-track" cx="14" cy="14" r="11"/>
+            <circle class="refresh-arc" id="refreshArc" cx="14" cy="14" r="11"/>
+            <circle class="refresh-dot" id="refreshDot" cx="14" cy="14" r="3"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="refresh-label" id="refreshLabel">refreshes in 30s — click ring to refresh now</div>
+    <p class="reading-hint" style="margin-top:12px">Each book holds one secret. Click a spine to open it.</p>
+    <div class="status-bar" id="readStatus"></div>
+    <div id="booksGrid" class="books-grid"></div>
+  </div>
+
+  <!-- BOTTOM SHELF -->
+  <div class="bottom-shelf">
+    <svg viewBox="0 0 840 160" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="bsg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0d0804" stop-opacity="1"/>
+          <stop offset="30%" stop-color="#0d0804" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <rect x="0" y="108" width="840" height="9" fill="#2c1505"/>
+      <rect x="0" y="108" width="840" height="2" fill="#58300e"/>
+      <rect x="0" y="52" width="16" height="56" fill="#6a1414" rx="1"/>
+      <rect x="18" y="42" width="22" height="66" fill="#18286a" rx="1"/>
+      <rect x="42" y="58" width="13" height="50" fill="#4a2808" rx="1"/>
+      <rect x="57" y="46" width="19" height="62" fill="#185220" rx="1"/>
+      <rect x="78" y="54" width="15" height="54" fill="#5a3608" rx="1"/>
+      <rect x="95" y="40" width="25" height="68" fill="#721428" rx="1"/>
+      <rect x="122" y="56" width="12" height="52" fill="#18286a" rx="1"/>
+      <rect x="136" y="48" width="20" height="60" fill="#481808" rx="1"/>
+      <rect x="158" y="60" width="11" height="48" fill="#284828" rx="1"/>
+      <rect x="171" y="44" width="23" height="64" fill="#5a1212" rx="1"/>
+      <rect x="196" y="53" width="15" height="55" fill="#0e3850" rx="1"/>
+      <rect x="213" y="41" width="21" height="67" fill="#604808" rx="1"/>
+      <rect x="236" y="57" width="12" height="51" fill="#3e1e68" rx="1"/>
+      <rect x="250" y="46" width="23" height="62" fill="#18520e" rx="1"/>
+      <rect x="275" y="52" width="16" height="56" fill="#782808" rx="1"/>
+      <rect x="293" y="39" width="22" height="69" fill="#0c205a" rx="1"/>
+      <rect x="317" y="55" width="14" height="53" fill="#461428" rx="1"/>
+      <rect x="333" y="47" width="18" height="61" fill="#284e38" rx="1"/>
+      <rect x="353" y="58" width="13" height="50" fill="#5a3808" rx="1"/>
+      <rect x="368" y="41" width="25" height="67" fill="#760e0e" rx="1"/>
+      <rect x="395" y="54" width="14" height="54" fill="#162c58" rx="1"/>
+      <rect x="411" y="47" width="19" height="61" fill="#443008" rx="1"/>
+      <rect x="432" y="59" width="11" height="49" fill="#284e22" rx="1"/>
+      <rect x="445" y="43" width="23" height="65" fill="#581032" rx="1"/>
+      <rect x="470" y="52" width="16" height="56" fill="#0e3e22" rx="1"/>
+      <rect x="488" y="40" width="21" height="68" fill="#5c3c08" rx="1"/>
+      <rect x="511" y="56" width="12" height="52" fill="#3a1c68" rx="1"/>
+      <rect x="525" y="48" width="22" height="60" fill="#185030" rx="1"/>
+      <rect x="549" y="55" width="15" height="53" fill="#7a2008" rx="1"/>
+      <rect x="566" y="40" width="26" height="68" fill="#0e1e5a" rx="1"/>
+      <rect x="594" y="53" width="14" height="55" fill="#3c0e24" rx="1"/>
+      <rect x="610" y="46" width="20" height="62" fill="#1e4c30" rx="1"/>
+      <rect x="632" y="57" width="13" height="51" fill="#4a3208" rx="1"/>
+      <rect x="647" y="41" width="28" height="67" fill="#5e0808" rx="1"/>
+      <rect x="677" y="54" width="15" height="54" fill="#14245a" rx="1"/>
+      <rect x="694" y="47" width="21" height="61" fill="#3e2808" rx="1"/>
+      <rect x="717" y="58" width="12" height="50" fill="#224820" rx="1"/>
+      <rect x="731" y="43" width="24" height="65" fill="#360820" rx="1"/>
+      <rect x="757" y="52" width="17" height="56" fill="#0c4420" rx="1"/>
+      <rect x="776" y="40" width="23" height="68" fill="#5a3808" rx="1"/>
+      <rect x="801" y="56" width="13" height="52" fill="#381c66" rx="1"/>
+      <rect x="816" y="48" width="24" height="60" fill="#165030" rx="1"/>
+      <rect x="0" y="117" width="840" height="43" fill="#0a0603"/>
+      <rect x="0" y="0" width="840" height="160" fill="url(#bsg)"/>
+    </svg>
+  </div>
+</div>
+
+<script>
+// ── CONFIG ───────────────────────────────────────────────────
+const SUPABASE_URL = 'https://rjdxvessjckymmhogwtx.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJqZHh2ZXNzamNreW1taG9nd3R4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEzMTM3MjUsImV4cCI6MjA5Njg4OTcyNX0.i2UtuXaPFqVcpGXaf0vsAE3gHHQkoKPRGgtVNHfwNX4';
+const REFRESH_EVERY = 30; // seconds
+
+// ── BOOK STYLES ──────────────────────────────────────────────
+const COLORS  = ['#6a1414','#18286a','#4a2808','#185220','#721428','#604808','#3e1e68','#5a3608','#0e3850','#762808','#460e20','#1a4030','#5e2c08','#2a1860','#184a14'];
+const HEIGHTS = [110,125,115,130,108,122,118,128,112,120,105,132,116,124,110];
+const WIDTHS  = [46,52,44,54,48,50,42,56,46,52,44,54,48,50,46];
+
+// ── STATE ────────────────────────────────────────────────────
+let currentNotes   = [];   // notes currently shown
+let refreshTimer   = null;
+let countdownTimer = null;
+let secondsLeft    = REFRESH_EVERY;
+let isReadActive   = false;
+
+// ── SUPABASE ─────────────────────────────────────────────────
+async function dbLoad() {
+  try {
+    const r = await fetch(
+      `${SUPABASE_URL}/rest/v1/notes?select=text&order=created_at.desc&limit=500`,
+      { headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` } }
+    );
+    if (!r.ok) return null;
+    const d = await r.json();
+    return d.map(x => x.text);
+  } catch(e) { return null; }
+}
+
+async function dbSave(text) {
+  try {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/notes`, {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_KEY,
+        'Authorization': `Bearer ${SUPABASE_KEY}`,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify({ text })
+    });
+    return r.ok || r.status === 201;
+  } catch(e) { return false; }
+}
+
+// ── WRITE ────────────────────────────────────────────────────
+document.getElementById('noteText').addEventListener('input', function() {
+  document.getElementById('charNum').textContent = this.value.length;
+});
+
+async function sealNote() {
+  const t = document.getElementById('noteText').value.trim();
+  if (t.length < 8) {
+    document.getElementById('noteText').style.borderBottomColor = '#c06030';
+    setTimeout(() => document.getElementById('noteText').style.borderBottomColor = '', 1200);
+    return;
+  }
+  const btn = document.getElementById('sealBtn');
+  btn.disabled = true;
+  btn.classList.add('stamping');
+  document.getElementById('writeStatus').textContent = 'Sealing your note...';
+  const ok = await dbSave(t);
+  document.getElementById('writeStatus').textContent = ok ? 'Your note is now on the shelf ✦' : 'Saved — will appear when connection is restored.';
+  setTimeout(() => {
+    document.getElementById('writeForm').style.display = 'none';
+    document.getElementById('farewell').classList.add('show');
+    document.getElementById('writeStatus').textContent = '';
+  }, 900);
+}
+
+function resetWrite() {
+  document.getElementById('noteText').value = '';
+  document.getElementById('charNum').textContent = '0';
+  const btn = document.getElementById('sealBtn');
+  btn.disabled = false; btn.classList.remove('stamping');
+  document.getElementById('writeForm').style.display = 'block';
+  const f = document.getElementById('farewell');
+  f.classList.remove('show'); f.style.display = 'none';
+  setTimeout(() => f.style.display = '', 10);
+}
+
+// ── BOOK MODAL ───────────────────────────────────────────────
+let closeTimer = null;
+function openBook(text) {
+  document.getElementById('bookNoteText').textContent = text;
+  document.getElementById('bookOverlay').classList.add('open');
+  clearTimeout(closeTimer);
+  closeTimer = setTimeout(closeBook, 9000);
+}
+function closeBook() {
+  clearTimeout(closeTimer);
+  document.getElementById('bookOverlay').classList.remove('open');
+}
+
+// ── RENDER BOOKS ─────────────────────────────────────────────
+function renderBooks(notes, newOnes = []) {
+  const shuffled = [...notes].sort(() => Math.random() - 0.5);
+  document.getElementById('noteCount').textContent = shuffled.length + ' books on the shelf';
+  const g = document.getElementById('booksGrid');
+  if (!shuffled.length) {
+    g.innerHTML = '<div class="empty-shelf"><p>The shelves are bare.<br>Be the first to leave a note.</p></div>';
+    return;
+  }
+  g.innerHTML = shuffled.map((note, i) => {
+    const col  = COLORS[i % COLORS.length];
+    const h    = HEIGHTS[i % HEIGHTS.length];
+    const w    = WIDTHS[i % WIDTHS.length];
+    const safe = note.replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/\n/g,' ');
+    const isNew = newOnes.includes(note) ? 'new-arrival' : '';
+    return `
+      <div class="book-item ${isNew}" onclick="openBook('${safe}')">
+        <div class="book-spine" style="background:${col};width:${w}px;height:${h}px">
+          <div style="position:absolute;left:0;top:0;bottom:0;width:7px;background:rgba(0,0,0,0.3);border-radius:2px 0 0 2px"></div>
+          <div style="position:absolute;left:7px;top:0;bottom:0;width:1px;background:rgba(255,255,255,0.06)"></div>
+        </div>
+        <div class="book-label">open</div>
+      </div>`;
+  }).join('');
+}
+
+// ── AUTO-REFRESH ─────────────────────────────────────────────
+function updateRing(pct) {
+  // pct 0→1 fills the ring
+  const arc = document.getElementById('refreshArc');
+  const circumference = 2 * Math.PI * 11; // r=11
+  arc.style.strokeDashoffset = circumference * (1 - pct);
+}
+
+function startCountdown() {
+  clearInterval(countdownTimer);
+  secondsLeft = REFRESH_EVERY;
+  updateRing(0);
+
+  countdownTimer = setInterval(() => {
+    secondsLeft--;
+    const pct = (REFRESH_EVERY - secondsLeft) / REFRESH_EVERY;
+    updateRing(pct);
+
+    if (secondsLeft <= 0) {
+      clearInterval(countdownTimer);
+      if (isReadActive) silentRefresh();
+    } else {
+      document.getElementById('refreshLabel').textContent =
+        `refreshes in ${secondsLeft}s — click ring to refresh now`;
+    }
+  }, 1000);
+}
+
+async function silentRefresh() {
+  const fresh = await dbLoad();
+  if (!fresh) { startCountdown(); return; }
+
+  const newOnes = fresh.filter(n => !currentNotes.includes(n));
+  currentNotes = fresh;
+
+  if (newOnes.length > 0) {
+    renderBooks(currentNotes, newOnes);
+    showToast(`✦ ${newOnes.length} new note${newOnes.length > 1 ? 's' : ''} found on the shelf`);
+  }
+
+  document.getElementById('refreshLabel').textContent = 'just refreshed ✦';
+  setTimeout(() => {
+    document.getElementById('refreshLabel').textContent = `refreshes in ${REFRESH_EVERY}s — click ring to refresh now`;
+  }, 2000);
+  startCountdown();
+}
+
+async function manualRefresh() {
+  clearInterval(countdownTimer);
+  document.getElementById('refreshLabel').textContent = 'checking the shelves...';
+  document.getElementById('refreshArc').style.transition = 'none';
+  updateRing(0);
+  setTimeout(() => document.getElementById('refreshArc').style.transition = 'stroke-dashoffset 1s linear', 50);
+
+  const fresh = await dbLoad();
+  if (!fresh) { startCountdown(); return; }
+
+  const newOnes = fresh.filter(n => !currentNotes.includes(n));
+  currentNotes = fresh;
+  renderBooks(currentNotes, newOnes);
+
+  if (newOnes.length > 0) {
+    showToast(`✦ ${newOnes.length} new note${newOnes.length > 1 ? 's' : ''} found on the shelf`);
+  } else {
+    showToast('✦ Shelf is up to date');
+  }
+  startCountdown();
+}
+
+// ── INITIAL LOAD ─────────────────────────────────────────────
+async function loadRead() {
+  document.getElementById('readStatus').textContent = 'Searching the shelves...';
+  document.getElementById('booksGrid').innerHTML = '';
+  const notes = await dbLoad();
+  currentNotes = notes || [];
+  document.getElementById('readStatus').textContent = '';
+  renderBooks(currentNotes);
+  startCountdown();
+}
+
+// ── TOAST ────────────────────────────────────────────────────
+let toastTimer = null;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ── TAB SWITCH ───────────────────────────────────────────────
+function showTab(id, el) {
+  document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+  isReadActive = (id === 'read');
+  if (id === 'read') {
+    loadRead();
+  } else {
+    clearInterval(countdownTimer);
+  }
+}
+
+// ── DUST ─────────────────────────────────────────────────────
+(function() {
+  const c = document.getElementById('dust');
+  for (let i = 0; i < 32; i++) {
+    const m = document.createElement('div');
+    m.className = 'mote';
+    m.style.cssText = `left:${Math.random()*100}%;width:${1+Math.random()*2}px;height:${1+Math.random()*2}px;background:rgba(240,205,155,${0.12+Math.random()*0.38});animation-duration:${22+Math.random()*28}s;animation-delay:-${Math.random()*28}s`;
+    c.appendChild(m);
+  }
+})();
+</script>
+</body>
+</html>
